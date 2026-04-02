@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureRemoteConnect</title>
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <!-- Login Panel -->
+    <div id="login-panel">
+        <div class="login-container">
+            <h1>SecureRemoteConnect</h1>
+            <p class="subtitle">FIPS 140-2 Compliant Remote Desktop</p>
+            <div id="setup-section" style="display:none;">
+                <p class="info">No password configured. Set up initial password:</p>
+                <input type="password" id="setup-password" placeholder="New password (min 8 chars)" autocomplete="new-password">
+                <input type="password" id="setup-confirm" placeholder="Confirm password" autocomplete="new-password">
+                <button id="setup-btn">Set Password</button>
+                <div id="setup-error" class="error"></div>
+            </div>
+            <div id="login-section">
+                <input type="password" id="password" placeholder="Connection password" autocomplete="current-password" autofocus>
+                <button id="login-btn">Connect</button>
+                <div id="login-error" class="error"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Remote Desktop View -->
+    <div id="desktop-view" style="display:none;">
+        <canvas id="screen"></canvas>
+
+        <!-- Status Bar -->
+        <div id="status-bar">
+            <span id="status-indicator" class="status-dot disconnected"></span>
+            <span id="status-text">Disconnected</span>
+            <span id="latency-display"></span>
+            <span id="fps-display"></span>
+            <span id="resolution-display"></span>
+            <div id="status-actions">
+                <select id="monitor-select" title="Select monitor"></select>
+                <button id="btn-fullscreen" title="Fullscreen">&#x26F6;</button>
+                <button id="btn-fit" title="Toggle fit/native" class="active">Fit</button>
+                <button id="btn-clipboard" title="Clipboard sync">&#x1F4CB;</button>
+                <button id="btn-keys" title="Special keys">&#x2328;</button>
+                <button id="btn-file-transfer" title="File transfer">&#x1F4C1;</button>
+                <button id="btn-disconnect" title="Disconnect">&#x23FB;</button>
+            </div>
+        </div>
+
+        <!-- Special Keys Toolbar -->
+        <div id="special-keys" style="display:none;">
+            <button data-keys="ctrl+alt+del">Ctrl+Alt+Del</button>
+            <button data-keys="win">&#x229E; Win</button>
+            <button data-keys="tab">Tab</button>
+            <button data-keys="esc">Esc</button>
+            <button data-keys="prtsc">PrtSc</button>
+            <button data-keys="f1">F1</button>
+            <button data-keys="f2">F2</button>
+            <button data-keys="f3">F3</button>
+            <button data-keys="f4">F4</button>
+            <button data-keys="f5">F5</button>
+            <button data-keys="f6">F6</button>
+            <button data-keys="f7">F7</button>
+            <button data-keys="f8">F8</button>
+            <button data-keys="f9">F9</button>
+            <button data-keys="f10">F10</button>
+            <button data-keys="f11">F11</button>
+            <button data-keys="f12">F12</button>
+            <button data-keys="alt+f4">Alt+F4</button>
+            <button data-keys="ctrl+shift+esc">Task Mgr</button>
+        </div>
+
+        <!-- File Transfer Panel -->
+        <div id="file-transfer-panel" style="display:none;">
+            <div class="panel-header">
+                <h3>File Transfer</h3>
+                <button id="close-file-transfer">&times;</button>
+            </div>
+            <div class="panel-body">
+                <div class="upload-section">
+                    <h4>Upload File</h4>
+                    <input type="file" id="file-upload-input">
+                    <input type="text" id="upload-target-dir" placeholder="Target directory on remote">
+                    <button id="btn-upload">Upload</button>
+                    <div id="upload-status"></div>
+                </div>
+                <div class="download-section">
+                    <h4>Download File</h4>
+                    <input type="text" id="download-path" placeholder="Remote file path">
+                    <button id="btn-download">Download</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clipboard Panel -->
+        <div id="clipboard-panel" style="display:none;">
+            <div class="panel-header">
+                <h3>Clipboard</h3>
+                <button id="close-clipboard">&times;</button>
+            </div>
+            <div class="panel-body">
+                <textarea id="clipboard-text" placeholder="Clipboard content (synced with remote)"></textarea>
+                <div class="clipboard-actions">
+                    <button id="btn-send-clipboard">Send to Remote</button>
+                    <button id="btn-paste-local">Paste from Remote</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

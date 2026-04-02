@@ -1,0 +1,28 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.vs/
+.vs/
+
+## Certificates (sensitive)
+certs/*.pfx
+certs/*.pem
+certs/*.key
+
+## Logs
+logs/
+*.log
+
+## IDE
+.idea/
+.vscode/
+
+## OS
+Thumbs.db
+.DS_Store
+
+## Build output
+publish/
